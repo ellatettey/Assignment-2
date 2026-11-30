@@ -7,26 +7,73 @@
 <title>Women Hold Up Half the Sky: Female Pioneers in the World of Mountaineering</title>
 
 <style>
-body {
-  background-color: #f3fce3;
-  margin: 0;
-  font-family: Arial, sans-serif;
-}
-
-/* Header */
-.top-bar {
+/* Full-screen opening image */
+.hero {
+  height: 100vh;
   width: 100%;
-  background-color: #F0704F;
-  color: white;
-  padding: 50px 25px;
-  box-sizing: border-box;
+  background-image: url('https://www.britannica.com/place/Himalayas');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
   text-align: center;
 }
 
-.top-bar h1 {
-  font-size: 50px;
-  margin: 0;
-  font-weight: 500;
+/* Dark overlay for readable text */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Text over image */
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+  color: white;
+  padding: 30px;
+  max-width: 1000px;
+}
+
+.hero-overlay h1 {
+  font-size: 65px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.hero-overlay h2 {
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.hero-overlay p {
+  font-size: 20px;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  color: white;
+  font-size: 16px;
+  z-index: 2;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+  .hero-overlay h1 {
+    font-size: 38px;
+  }
+
+  .hero-overlay h2 {
+    font-size: 23px;
+  }
 }
 
 /* Main article container */
