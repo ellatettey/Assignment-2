@@ -4,18 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Women Hold Up Half the Sky: Female Pioneers in the World of Mountaineering</title>
+<title>Women Hold Up Half the Sky | Female Pioneers in Mountaineering</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-/* Full-screen opening image */
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f5f8f7;
+  color: #263c3e;
+  line-height: 1.8;
+}
+
+:root {
+  --blue: #b8e3e7;
+  --dark-blue: #173f46;
+  --green: #537d72;
+  --cream: #f5f8f7;
+  --text: #263c3e;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
 .hero {
   height: 100vh;
+  min-height: 600px;
   width: 100%;
-  background-image: url('./image/bisesh-gurung-DWZtqyxYU4s-unsplash-1-scaled.jpg');
+
+  background-image:
+    linear-gradient(
+      rgba(5, 24, 29, 0.42),
+      rgba(5, 24, 29, 0.55)
+    ),
+    url('./image/bisesh-gurung-DWZtqyxYU4s-unsplash-1-scaled.jpg');
+
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-colour: #C9EDF2;
 
   display: flex;
   align-items: center;
@@ -23,131 +67,59 @@
 
   position: relative;
   text-align: center;
+  overflow: hidden;
 }
 
-/* Dark overlay for readable text */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba (o,o,o,o.4);
-}
-
-/* Text over image */
 .hero-overlay {
   position: relative;
-  z-index: 1;
-  color: white;
-  padding: 30px;
-  max-width: 1000px;
-}
-
-.hero-overlay h1 {
-  font-size: 65px;
-  margin-bottom: 15px;
-  font-weight: bold;
-}
-
-.hero-overlay h2 {
-  font-size: 32px;
-  font-weight: 400;
-}
-
-.hero-overlay p {
-  font-size: 20px;
-}
-
-/* Scroll indicator */
-.scroll-indicator {
-  position: absolute;
-  bottom: 30px;
-  color: white;
-  font-size: 16px;
   z-index: 2;
-  letter-spacing: 2px;
-}
-
-@media (max-width: 768px) {
-  .hero-overlay h1 {
-    font-size: 38px;
-  }
-
-  .hero-overlay h2 {
-    font-size: 23px;
-  }
-}
-
-/* Main article container */
-.main-content {
-  background-color: #C9EDF2;
-  max-width: 1100px;
-  width: calc(100% - 40px);
-  margin: 0 auto;
-  padding: 30px;
-  box-sizing: border-box;
-  font-size: 20px;
-  text-align: center;
-}
-
-.main-content p {
-  line-height: 1.6;
-  margin-bottom: 30px;
-}
-
-/* Embedded software */
-.embed-container {
-  width: 100%;
-  max-width: 900px;
-  margin: 30px auto;
-}
-
-.embed-container iframe {
-  display: block;
-  width: 100%;
-  border: none;
-  margin: auto;
-}
-
-/* Flourish */
-.flourish-embed {
-  width: 60%;
-  max-width: 700px;
-  margin: 30px auto;
-}
-
-/* Datawrapper */
-.datawrapper-container {
-  width: 100%;
-  max-width: 600px;
-  margin: 30px auto;
-}
-
-.datawrapper-container iframe {
-  display: block;
-  width: 100%;
-}
-
-/* Mobile adjustments */
-@media (max-width: 900px) {
-  .top-bar h1 {
-    font-size: 32px;
-  }
-
-  .main-content {
-    padding: 20px;
-  }
-}
-  .flying-text {
-  font-size: 60px;
-  font-weight: bold;
   color: white;
-
-  animation: flyIn 2s ease-out forwards;
+  padding: 30px;
+  max-width: 1100px;
 }
+
+.hero-label {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 13px;
+  margin-bottom: 25px;
+  animation: fadeDown 1s ease both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 8vw, 100px);
+  line-height: 1.05;
+  font-weight: 600;
+  margin-bottom: 25px;
+
+  animation: flyIn 1.7s cubic-bezier(.15,.7,.3,1) both;
+
+  text-shadow: 0 5px 30px rgba(0,0,0,.35);
+}
+
+.hero h2 {
+  font-size: clamp(16px, 2.5vw, 27px);
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  animation: fadeUp 1.5s ease .5s both;
+}
+
+.hero-line {
+  height: 2px;
+  width: 90px;
+  background: white;
+  margin: 30px auto;
+  animation: expandLine 1.5s ease .6s both;
+}
+
+/* Hero animations */
 
 @keyframes flyIn {
   0% {
-    transform: translateZ(-1000px) scale(0.1);
+    transform: translateZ(-1000px) scale(.1);
     opacity: 0;
   }
 
@@ -156,89 +128,319 @@
     opacity: 1;
   }
 }
-</style>
-</head>
-<section class="hero">
 
-  <div class="hero-overlay">
-    <div class="flying-text">
-  <h1>WOMEN HOLD UP HALF THE SKY</h1>
-      <h2>FEMALE PIONEERS IN THE WORLD OF MOUNTAINEERING</h2>
-</div>
-    
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
 
-  
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-</section>
-<body>
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
 
-<div class="main-content">
-  <p>Fifty years ago, Junko Tabei achieved a feat that would inspire women across the globe. On 16 May 1975, the Japanese mountaineer became the first woman to successfully summit Mount Everest, the world's highest mountain, standing at 8,848 metres. Among a predominantly male climbing expedition, Tabei had made history, challenging perceptions of what women could achieve and opening the door for generations of female mountaineers to follow.</p>
- <p>Yet the story of women in high-altitude mountaineering began long before Tabei's triumphant ascent. Nearly two centuries earlier, women were already pushing boundaries and challenging the conventions of their time. Among them were three pioneering relatives: Elizabeth, Jane and Mary Parminter, who became the first recorded women to successfully summit a mountain above 3,000 metres, Mount Buet. Their achievement helped demonstrate that the mountains were not exclusively a man's domain. They were among the women who laid the foundations for those who would follow. The map below traces the journeys of some of these pioneering female mountaineers, highlighting just how far back this remarkable history stretches.</p>
-</div>
-</div>
-<div class="main-content">
-  <!-- Knightlab StoryMap -->
-  <div class="embed-container">
-    <iframe
-      src="https://uploads.knightlab.com/storymapjs/9793fe36883d807e86f2bd657f29703c/ella-tettey-journalism/index.html"
-      height="800"
-      title="Women in Mountaineering StoryMap">
-    </iframe>
-  </div>
-<div class="main-content">
-  <p>Reaching the summit was only one of the challenges these women faced. Beyond the physical demands of mountaineering, they had to contend with widespread scepticism about women's capabilities, restrictive societal expectations and, perhaps surprisingly, some rather impractical climbing attire. For many early female mountaineers, dressing appropriately for an expedition was not simply a matter of practicality. Women were expected to maintain standards of dress and appearance, even in the most demanding environments. The result was clothing that could make an already formidable ascent considerably more difficult.</p>
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-<p>Consider Henriette d'Angeville, the second woman to summit Mont Blanc. Unwilling to abandon the fashions of her time, she undertook her expedition wearing a remarkable 7kg petticoat over woollen men's pantaloons, finished with a feather boa. Similarly, Lucy Walker, the first woman to summit the Matterhorn, favoured a long white dress for her ascent, reflecting the societal expectations placed upon women even in the mountains. 
+@keyframes expandLine {
+  from { width: 0; }
+  to { width: 90px; }
+}
 
-The comparison below between Henriette d'Angeville in 1818 and Margarita Monero in 2025 illustrates just how dramatically mountaineering equipment and clothing have evolved. Even the tools of the trade tell a story: d'Angeville's ice axe bears little resemblance to the lightweight, purpose-designed equipment used by modern climbers.</p>
+/* Scroll indicator */
 
-  <!-- Flourish Photo Slider -->
-  <div class="flourish-embed flourish-photo-slider"
-       data-src="visualisation/31091411">
-    <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <noscript>
-      <img
-        src="https://public.flourish.studio/visualisation/31091411/thumbnail"
-        width="60%"
-        alt="Photo slider visualisation">
-    </noscript>
-  </div>
+.scroll-indicator {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  z-index: 2;
+  animation: bounce 2s infinite;
+}
 
-  <p>
-  The additional weight of clothing and equipment worn by early female pioneers could have added approximately 10 to 12kg to their expeditions. Today, mountaineering equipment is designed with safety and weight in mind, with relatively little distinction between the equipment used by male and female climbers.</p>
-<p>Half a century after Junko Tabei's historic ascent, Mount Everest has become increasingly commercialised, with hundreds of successful summits recorded in many climbing seasons. More men and women than ever before are pursuing the ambition of reaching the world's highest peak.</P>
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 10px); }
+}
 
-<p>With growing participation in mountaineering, we would reasonably expect the gender gap on Everest to be narrowing. However, data sourced from the Himalayan Database suggests a more complicated picture. Although the number of women successfully summiting Everest has increased, the proportion of female climbers relative to their male counterparts has not followed the same trajectory. Despite an additional 63 women successfully reaching the summit in 2025, the gender ratio continues to move in the wrong direction.</p>
+/* =========================
+   ARTICLE INTRODUCTION
+========================= */
 
-<p>Since Tabei's historic achievement, women have continued to make their mark on Everest. Yet, when considering the overall number of successful summits, women still account for less than a quarter. Fifty years on, this is a striking reminder that individual achievements, however extraordinary, do not automatically translate into equality of representation.</p>
-  <!-- Datawrapper Chart -->
-  <div class="datawrapper-container">
-    <iframe
-      title="Total Number of Male and Female Successful Summits on Mount Everest"
-      aria-label="Small multiple pie chart"
-      src="https://datawrapper.dwcdn.net/kwBjP/1/"
-      scrolling="no"
-      height="376"
-      frameborder="0"
-      style="border:none;"
-      data-external="1">
-    </iframe>
-  </div>
-<p>These figures reinforce why visibility matters. Representation has the power to challenge assumptions. When women see others like themselves reaching the summit, they are more likely to believe that they can do so too. Every successful ascent helps to challenge the perception that mountaineering is a predominantly male pursuit, creating opportunities and inspiration for those who follow.</P>
-<p>One important consideration when interpreting these figures is the inclusion of Sherpa climbers. The dataset used in this analysis includes Sherpas where they are recorded, although the figures may not represent the full number involved, particularly where individuals have gone undocumented.</p>
+.article {
+  max-width: 1050px;
+  margin: auto;
+  padding: 90px 30px;
+}
 
-<p>It is important that these achievements are not overlooked. Sherpa climbers are an integral part of Himalayan mountaineering, and their contributions to successful expeditions deserve recognition alongside those of every other climber. It was particularly striking to discover datasets that excluded Sherpas from recorded summit achievements altogether. Their experiences and accomplishments are an essential part of the history of mountaineering and should not be written out of it.</p>
-  <p>To every girl and woman reading this: the mountains have never belonged to one gender, and neither do the dreams that take us towards them.</p>
+.article-intro {
+  max-width: 820px;
+  margin: auto;
+}
 
-<p>Think of the women who came before us. Women who climbed in cumbersome clothing, faced disbelief and challenged expectations at every turn. Women who stood at the foot of mountains that society told them they could never climb, and chose to climb them anyway. From the Parminter relatives to Junko Tabei, each generation has helped make the path a little wider for the next. </p>
+.section-label {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+}
 
-<p>Their achievements remind us that progress begins when someone dares to challenge what is considered possible. But their legacy should not simply be measured by the summits they reached; it should be measured by the women they inspired to begin their own journeys. </p>
+.article h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--dark-blue);
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 35px;
+}
 
-<p>So seek out those who encourage you. Find your fellow adventurers. Whether your mountain is Everest or an entirely different challenge, you deserve the opportunity to reach your own summit. </p>
+.article p {
+  font-size: 17px;
+  line-height: 1.95;
+  margin-bottom: 25px;
+  color: #425658;
+}
 
-<p>We have spent centuries proving that women belong on the mountains. Now it is time to make sure the next generation never has to prove it at all. Let's keep climbing, keep celebrating one another and keep changing the statistics. The next fifty years belong to the women who dare to reach higher. </p>
-</div>
+.article-intro p:first-of-type::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 65px;
+  float: left;
+  line-height: .85;
+  padding-right: 9px;
+  color: var(--green);
+}
 
-</body>
-</html>
+/* =========================
+   FACT CARD
+========================= */
+
+.fact-card {
+  background: var(--dark-blue);
+  color: white;
+  padding: 45px;
+  border-radius: 5px;
+  margin: 55px 0;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  align-items: center;
+  box-shadow: 0 15px 35px rgba(23,63,70,.13);
+}
+
+.fact-number {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 7vw, 75px);
+  color: #b8e3e7;
+  line-height: 1;
+}
+
+.fact-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.fact-card p {
+  color: #e1eeee;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* =========================
+   PULL QUOTES
+========================= */
+
+.pull-quote {
+  margin: 65px auto;
+  padding: 35px 45px;
+  max-width: 850px;
+  border-left: 5px solid var(--green);
+  background: #e6f1ef;
+  position: relative;
+}
+
+.pull-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(23px, 4vw, 32px);
+  line-height: 1.45;
+  color: var(--dark-blue);
+  margin: 0;
+}
+
+/* =========================
+   STORYMAP SECTION
+========================= */
+
+.map-section {
+  background: #e5f0ee;
+  padding: 90px 25px;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.map-description {
+  max-width: 750px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.embed-container {
+  width: 100%;
+  margin: 45px auto 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,.1);
+}
+
+.embed-container iframe {
+  display: block;
+  width: 100%;
+  border: none;
+}
+
+/* =========================
+   STANDARD ARTICLE SECTIONS
+========================= */
+
+.content-section {
+  max-width: 820px;
+  margin: auto;
+}
+
+.content-section h2 {
+  margin-bottom: 35px;
+}
+
+.content-section p {
+  text-align: left;
+}
+
+/* =========================
+   FLOURISH SLIDER
+========================= */
+
+.flourish-section {
+  background: white;
+  padding: 55px 30px;
+  margin: 50px 0;
+  border-radius: 8px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.05);
+}
+
+.flourish-embed {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+}
+
+.flourish-embed iframe {
+  width: 100%;
+}
+
+/* =========================
+   STATISTIC HIGHLIGHT
+========================= */
+
+.stat-highlight {
+  background: var(--dark-blue);
+  color: white;
+  padding: 55px 35px;
+  margin: 60px 0;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.stat-highlight .stat {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 8vw, 75px);
+  color: #b8e3e7;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.stat-highlight p {
+  color: #e0eeee;
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}
+
+/* =========================
+   DATAWRAPPER CHART
+========================= */
+
+.chart-section {
+  background: #e5f0ee;
+  padding: 60px 25px;
+  margin: 55px 0;
+  border-radius: 8px;
+}
+
+.chart-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  text-align: center;
+  color: var(--dark-blue);
+  margin-bottom: 25px;
+}
+
+.datawrapper-container {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+}
+
+.datawrapper-container iframe {
+  display: block;
+  width: 100%;
+  border: none;
+}
+
+/* =========================
+   CLOSING SECTION
+========================= */
+
+.closing-section {
+  background: var(--dark-blue);
+  color: white;
+  text-align: center;
+  padding: 110px 30px;
+}
+
+.closing-inner {
+  max-width: 850px;
+  margin: auto;
+}
+
+.closing-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 6vw, 65px);
+  line-height: 1.2;
+  margin-bottom: 35px;
+  color: #c5e8e8;
+}
+
+.closing-section p {
+  font-size: 17px;
+  line-height: 
