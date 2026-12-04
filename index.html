@@ -137,19 +137,6 @@ body {
     50% {
         transform: translateY(8px);
     }
-}
-    import { useInView } from "react-intersection-observer"
-
-const Example => () => {
-  const [ref, inView] = useInView({ threshold: 0.5 })
-
-  return (
-    <Grid ref={ref} container className="AnimationContainer">
-      <img src="/images/animation1/circle.svg" className={inView ? "Animation1-1" : null} />
-      <img src="/images/animation1/calculator.svg" className={inView ? "Animation1-2" : null} />
-    </Grid>
-  )
-}
 
 /* MAIN ARTICLE */
 
@@ -310,7 +297,7 @@ const Example => () => {
     background: #7CACBF;
     color: white;
     text-align: center;
-    animation: fadeIn 3s ease;
+     animation: float 4s ease-in-out infinite;
 }
 
 .closing-section p {
